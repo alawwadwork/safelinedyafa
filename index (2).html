@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title id="page-title">نموذج البلاغات والتوصيات - Dyafa Hospitality Management</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.4.0/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #f5f5f0;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  html[dir="rtl"] body { direction: rtl; }
+  html[dir="ltr"] body { direction: ltr; }
+  .page-wrap {
+    max-width: 660px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 2rem 2rem 2.5rem;
+    border: 0.5px solid #e0ddd6;
+    position: relative;
+  }
+  .lang-toggle {
+    position: absolute;
+    top: 1.25rem;
+    inset-inline-end: 1.25rem;
+    background: #f5f5f0;
+    border: 0.5px solid #e0ddd6;
+    color: #1a1a1a;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .lang-toggle:hover { background: #ececdf; }
+  .lang-toggle i { font-size: 15px; }
+  .brand-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 0.5px solid #e0ddd6;
+  }
+  .brand-header img {
+    height: 44px;
+    width: auto;
+  }
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2b8a82;
+    letter-spacing: 0.3px;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 1.5rem;
+  }
+  .badge-secret {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #faeeda;
+    color: #854f0b;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    margin-bottom: 1.75rem;
+    font-weight: 500;
+  }
+  .records-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f5f5f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 1.5rem;
+    font-size: 13px;
+    color: #888;
+  }
+  .records-count { font-weight: 600; color: #1a1a1a; }
+  .field { margin-bottom: 1.25rem; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label.section-label {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .optional-tag { font-size: 11px; color: #aaa; }
+  html[dir="rtl"] .optional-tag { margin-right: 4px; }
+  html[dir="ltr"] .optional-tag { margin-left: 4px; }
+  input[type="text"], textarea {
+    width: 100%;
+    border: 0.5px solid #d0cec8;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #1a1a1a;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  html[dir="rtl"] input[type="text"], html[dir="rtl"] textarea { direction: rtl; }
+  html[dir="ltr"] input[type="text"], html[dir="ltr"] textarea { direction: ltr; }
+  input[type="text"]:focus, textarea:focus {
+    border-color: #888;
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.06);
+  }
+  textarea { resize: vertical; min-height: 120px; line-height: 1.7; }
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .type-card {
+    border: 1.5px solid #e0ddd6;
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    transition: border-color 0.15s, background 0.15s;
+    user-select: none;
+  }
+  .type-card:hover { border-color: #bbb; }
+  .type-card input[type="checkbox"] { display: none; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; }
+  .dot-red    { background: #E24B4A; }
+  .dot-yellow { background: #EF9F27; }
+  .dot-blue   { background: #378ADD; }
+  .dot-green  { background: #639922; }
+  .type-label { font-size: 14px; font-weight: 500; }
+  .label-red    { color: #A32D2D; }
+  .label-yellow { color: #854F0B; }
+  .label-blue   { color: #185FA5; }
+  .label-green  { color: #3B6D11; }
+  .selected-red    { border-color: #E24B4A !important; background: #FCEBEB !important; }
+  .selected-yellow { border-color: #EF9F27 !important; background: #FAEEDA !important; }
+  .selected-blue   { border-color: #378ADD !important; background: #E6F1FB !important; }
+  .selected-green  { border-color: #639922 !important; background: #EAF3DE !important; }
+  .check-mark {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid #ccc;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    font-size: 11px;
+    color: #fff;
+  }
+  html[dir="rtl"] .check-mark { margin-right: auto; }
+  html[dir="ltr"] .check-mark { margin-left: auto; }
+  .type-card.selected-red .check-mark    { background: #E24B4A; border-color: #E24B4A; }
+  .type-card.selected-yellow .check-mark { background: #EF9F27; border-color: #EF9F27; }
+  .type-card.selected-blue .check-mark   { background: #378ADD; border-color: #378ADD; }
+  .type-card.selected-green .check-mark  { background: #639922; border-color: #639922; }
+  .upload-box {
+    border: 1.5px dashed #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    color: #888;
+    font-size: 14px;
+    background: #fafafa;
+    transition: border-color 0.15s;
+  }
+  .upload-box:hover { border-color: #888; }
+  .upload-box i { font-size: 24px; display: block; margin-bottom: 6px; }
+  .media-options { display: flex; gap: 16px; }
+  .media-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #1a1a1a;
+  }
+  .radio-group { display: flex; gap: 20px; }
+  .radio-opt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #1a1a1a;
+  }
+  .divider { border: none; border-top: 0.5px solid #e0ddd6; margin: 1.5rem 0; }
+  .btn-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; }
+  .submit-btn {
+    padding: 13px;
+    border-radius: 10px;
+    border: none;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: opacity 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .submit-btn:hover { opacity: 0.85; }
+  .success-msg {
+    display: none;
+    background: #EAF3DE;
+    color: #3B6D11;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 1rem;
+  }
+  .contact-fields { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hidden { display: none !important; }
+  @media (max-width: 500px) {
+    .two-col, .type-grid, .contact-fields { grid-template-columns: 1fr; }
+    .btn-row { grid-template-columns: 1fr; }
+    .page-wrap { padding: 1.25rem 1rem 2rem; }
+    .lang-toggle { position: static; display: inline-flex; margin-bottom: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <button class="lang-toggle" id="lang-toggle" onclick="toggleLang()">
+    <i class="ti ti-language"></i>
+    <span id="lang-toggle-label">English</span>
+  </button>
+
+  <div class="brand-header">
+    <img src="data:image/png;base64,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" alt="Dyafa Hospitality Management" />    <span class="brand-name">Dyafa Hospitality Management co.</span>
+  </div>
+
+  <h1>
+    <i class="ti ti-file-description" style="font-size:22px;"></i>
+    <span id="t-h1"></span>
+  </h1>
+  <p class="subtitle" id="t-subtitle"></p>
+
+  <div class="badge-secret">
+    <i class="ti ti-lock"></i>
+    <span id="t-badge"></span>
+  </div>
+
+  <div class="records-bar">
+    <span id="t-recbar"></span>
+    <span class="records-count" id="rec-count">0</span>
+  </div>
+
+  <div class="two-col">
+    <div class="field">
+      <label class="section-label"><span id="t-empname"></span> <span class="optional-tag" id="t-optional1"></span></label>
+      <input type="text" id="emp-name" />
+    </div>
+    <div class="field">
+      <label class="section-label"><span id="t-branch"></span> <span class="optional-tag" id="t-optional2"></span></label>
+      <input type="text" id="branch" />
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="section-label"><span id="t-typelabel"></span> <span style="color:#A32D2D; font-size:12px;">*</span> <span class="optional-tag" id="t-typehint"></span></label>
+    <div class="type-grid">
+      <label class="type-card" id="card-violation" onclick="toggleType('violation','red')">
+        <input type="checkbox" name="type" />
+        <span class="dot dot-red"></span>
+        <span class="type-label label-red" id="t-violation"></span>
+        <span class="check-mark"><i class="ti ti-check"></i></span>
+      </label>
+      <label class="type-card" id="card-complaint" onclick="toggleType('complaint','yellow')">
+        <input type="checkbox" name="type" />
+        <span class="dot dot-yellow"></span>
+        <span class="type-label label-yellow" id="t-complaint"></span>
+        <span class="check-mark"><i class="ti ti-check"></i></span>
+      </label>
+      <label class="type-card" id="card-operations" onclick="toggleType('operations','blue')">
+        <input type="checkbox" name="type" />
+        <span class="dot dot-blue"></span>
+        <span class="type-label label-blue" id="t-operations"></span>
+        <span class="check-mark"><i class="ti ti-check"></i></span>
+      </label>
+      <label class="type-card" id="card-suggestion" onclick="toggleType('suggestion','green')">
+        <input type="checkbox" name="type" />
+        <span class="dot dot-green"></span>
+        <span class="type-label label-green" id="t-suggestion"></span>
+        <span class="check-mark"><i class="ti ti-check"></i></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="section-label"><span id="t-detailslabel"></span> <span style="color:#A32D2D; font-size:12px;">*</span></label>
+    <textarea id="details"></textarea>
+  </div>
+
+  <div class="field">
+    <label class="section-label"><span id="t-attachlabel"></span> <span class="optional-tag" id="t-optional3"></span></label>
+    <div class="upload-box" onclick="document.getElementById('fileInput').click()">
+      <i class="ti ti-upload"></i>
+      <span id="upload-label"></span>
+    </div>
+    <input type="file" id="fileInput" style="display:none" onchange="handleFile(this)" />
+  </div>
+
+  <div class="field">
+    <label class="section-label"><span id="t-medialabel"></span> <span class="optional-tag" id="t-optional4"></span></label>
+    <div class="media-options">
+      <label class="media-option"><input type="checkbox" id="has-image" /> <span id="t-image"></span></label>
+      <label class="media-option"><input type="checkbox" id="has-video" /> <span id="t-video"></span></label>
+    </div>
+  </div>
+
+  <div class="field hidden" id="prev-report-field">
+    <hr class="divider" style="margin-top:0;" />
+    <label class="section-label" id="t-prevlabel"></label>
+    <div class="radio-group">
+      <label class="radio-opt"><input type="radio" name="prevReport" value="yes" /> <span id="t-yes1"></span></label>
+      <label class="radio-opt"><input type="radio" name="prevReport" value="no" /> <span id="t-no1"></span></label>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="field" id="contact-field">
+    <label class="section-label"><span id="t-contactlabel"></span> <span class="optional-tag" id="t-optional5"></span></label>
+    <div class="radio-group">
+      <label class="radio-opt"><input type="radio" name="wantContact" value="yes" onclick="toggleContactFields(true)" /> <span id="t-yes2"></span></label>
+      <label class="radio-opt"><input type="radio" name="wantContact" value="no" onclick="toggleContactFields(false)" /> <span id="t-no2"></span></label>
+    </div>
+    <div class="contact-fields hidden" id="contact-fields">
+      <div>
+        <label class="section-label"><span id="t-phonelabel"></span> <span class="optional-tag" id="t-optional6"></span></label>
+        <input type="text" id="contact-phone" placeholder="05xxxxxxxx" />
+      </div>
+      <div>
+        <label class="section-label"><span id="t-emaillabel"></span> <span class="optional-tag" id="t-optional7"></span></label>
+        <input type="text" id="contact-email" placeholder="example@email.com" />
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="btn-row">
+    <button class="submit-btn" onclick="submitForm()">
+      <i class="ti ti-send" style="font-size:18px;"></i> <span id="t-submitbtn"></span>
+    </button>
+  </div>
+
+  <div class="success-msg" id="success-msg"></div>
+</div>
+
+<script>
+// Report receiving link (Formspree) - replace the value below with your own link after signing up at formspree.io
+const FORM_ENDPOINT_URL = 'PASTE_YOUR_FORMSPREE_URL_HERE';
+
+// ---------- Translations ----------
+const T = {
+  ar: {
+    pageTitle: 'نموذج البلاغات والتوصيات - Dyafa Hospitality Management',
+    toggleLabel: 'English',
+    h1: 'نموذج البلاغات والتوصيات',
+    subtitle: 'يمكنك تعبئة النموذج أدناه وسيتم حفظ البيانات',
+    badge: 'جميع المعلومات المقدمة تُعامَل بسرية تامة',
+    recbar: 'البلاغات المسجّلة في هذه الجلسة',
+    recordsUnit: (n) => n + ' بلاغ',
+    empname: 'اسم الموظف', empnamePh: 'اسم الموظف...',
+    branch: 'اسم الفرع', branchPh: 'اسم الفرع...',
+    optional: '(اختياري)',
+    typelabel: 'نوع البلاغ', typehint: '(يمكن اختيار أكثر من نوع)',
+    violation: 'مخالفة أو تجاوز', complaint: 'شكوى', operations: 'مشكلة في العمليات', suggestion: 'مقترح أو تحسين',
+    detailslabel: 'اشرح الموقف بالتفصيل', detailsPh: 'اكتب هنا تفاصيل الموقف بشكل كامل...',
+    attachlabel: 'إرفاق ملف', uploadLabel: 'اضغط لرفع ملف أو صورة',
+    medialabel: 'هل يتضمن البلاغ وسائط؟', image: 'صورة', video: 'فيديو',
+    prevlabel: 'هل سبق وبلّغت عن هذا الموضوع من قبل؟', yes: 'نعم', no: 'لا',
+    contactlabel: 'هل تريد منا أن نتواصل معك؟',
+    phonelabel: 'رقم الجوال', emaillabel: 'البريد الإلكتروني',
+    submitbtn: 'إرسال البلاغ',
+    alertType: 'الرجاء اختيار نوع البلاغ (يمكن اختيار أكثر من نوع)',
+    alertDetails: 'الرجاء شرح الموقف بالتفصيل',
+    successMsg: 'تم تسجيل البلاغ بنجاح وإرساله',
+    notApplicable: 'لا ينطبق',
+    dash: '—',
+    locale: 'ar-SA',
+    typeLabels: { violation: 'مخالفة أو تجاوز', complaint: 'شكوى', operations: 'مشكلة في العمليات', suggestion: 'مقترح أو تحسين' },
+    fields: {
+      dateTime: 'التاريخ والوقت', empName: 'اسم الموظف', branch: 'اسم الفرع', type: 'نوع البلاغ',
+      details: 'التفاصيل', hasImage: 'يوجد صورة', hasVideo: 'يوجد فيديو', file: 'ملف مرفق',
+      prevReported: 'بُلِّغ سابقاً', wantContact: 'يريد التواصل', phone: 'رقم الجوال', email: 'البريد الإلكتروني'
+    }
+  },
+  en: {
+    pageTitle: 'Reports & Suggestions Form - Dyafa Hospitality Management',
+    toggleLabel: 'العربية',
+    h1: 'Reports & Suggestions Form',
+    subtitle: 'Fill out the form below and your information will be saved',
+    badge: 'All information provided is treated with full confidentiality',
+    recbar: 'Reports submitted in this session',
+    recordsUnit: (n) => n + ' report' + (n === 1 ? '' : 's'),
+    empname: 'Employee name', empnamePh: 'Employee name...',
+    branch: 'Branch name', branchPh: 'Branch name...',
+    optional: '(optional)',
+    typelabel: 'Report type', typehint: '(you can select more than one)',
+    violation: 'Violation or breach', complaint: 'Complaint', operations: 'Operational issue', suggestion: 'Suggestion or improvement',
+    detailslabel: 'Explain the situation in detail', detailsPh: 'Write the full details of the situation here...',
+    attachlabel: 'Attach a file', uploadLabel: 'Click to upload a file or image',
+    medialabel: 'Does the report include media?', image: 'Image', video: 'Video',
+    prevlabel: 'Have you reported this issue before?', yes: 'Yes', no: 'No',
+    contactlabel: 'Would you like us to contact you?',
+    phonelabel: 'Phone number', emaillabel: 'Email address',
+    submitbtn: 'Submit Report',
+    alertType: 'Please select a report type (you can select more than one)',
+    alertDetails: 'Please explain the situation in detail',
+    successMsg: 'Report submitted successfully',
+    notApplicable: 'Not applicable',
+    dash: '—',
+    locale: 'en-US',
+    typeLabels: { violation: 'Violation or breach', complaint: 'Complaint', operations: 'Operational issue', suggestion: 'Suggestion or improvement' },
+    fields: {
+      dateTime: 'Date & Time', empName: 'Employee Name', branch: 'Branch Name', type: 'Report Type',
+      details: 'Details', hasImage: 'Has Image', hasVideo: 'Has Video', file: 'Attached File',
+      prevReported: 'Previously Reported', wantContact: 'Wants Contact', phone: 'Phone Number', email: 'Email Address'
+    }
+  }
+};
+
+let currentLang = 'ar';
+let selectedTypes = []; // stores keys: violation/complaint/operations/suggestion
+let uploadedFileName = '';
+let submissions = [];
+
+function applyLang() {
+  const t = T[currentLang];
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('page-title').textContent = t.pageTitle;
+  document.getElementById('lang-toggle-label').textContent = t.toggleLabel;
+  document.getElementById('t-h1').textContent = t.h1;
+  document.getElementById('t-subtitle').textContent = t.subtitle;
+  document.getElementById('t-badge').textContent = t.badge;
+  document.getElementById('t-recbar').textContent = t.recbar;
+  document.getElementById('rec-count').textContent = t.recordsUnit(submissions.length);
+  document.getElementById('t-empname').textContent = t.empname;
+  document.getElementById('emp-name').placeholder = t.empnamePh;
+  document.getElementById('t-branch').textContent = t.branch;
+  document.getElementById('branch').placeholder = t.branchPh;
+  ['1','2','3','4','5','6','7'].forEach(n => {
+    const el = document.getElementById('t-optional' + n);
+    if (el) el.textContent = t.optional;
+  });
+  document.getElementById('t-typelabel').textContent = t.typelabel;
+  document.getElementById('t-typehint').textContent = t.typehint;
+  document.getElementById('t-violation').textContent = t.violation;
+  document.getElementById('t-complaint').textContent = t.complaint;
+  document.getElementById('t-operations').textContent = t.operations;
+  document.getElementById('t-suggestion').textContent = t.suggestion;
+  document.getElementById('t-detailslabel').textContent = t.detailslabel;
+  document.getElementById('details').placeholder = t.detailsPh;
+  document.getElementById('t-attachlabel').textContent = t.attachlabel;
+  if (!uploadedFileName) {
+    document.getElementById('upload-label').textContent = t.uploadLabel;
+  }
+  document.getElementById('t-medialabel').textContent = t.medialabel;
+  document.getElementById('t-image').textContent = t.image;
+  document.getElementById('t-video').textContent = t.video;
+  document.getElementById('t-prevlabel').textContent = t.prevlabel;
+  document.getElementById('t-yes1').textContent = t.yes;
+  document.getElementById('t-no1').textContent = t.no;
+  document.getElementById('t-contactlabel').textContent = t.contactlabel;
+  document.getElementById('t-yes2').textContent = t.yes;
+  document.getElementById('t-no2').textContent = t.no;
+  document.getElementById('t-phonelabel').textContent = t.phonelabel;
+  document.getElementById('t-emaillabel').textContent = t.emaillabel;
+  document.getElementById('t-submitbtn').textContent = t.submitbtn;
+}
+
+function toggleLang() {
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  applyLang();
+}
+
+function sendToBackend(record) {
+  if (!FORM_ENDPOINT_URL || FORM_ENDPOINT_URL.indexOf('PASTE_YOUR') !== -1) {
+    console.warn('The receiving endpoint has not been connected yet.');
+    return;
+  }
+  fetch(FORM_ENDPOINT_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify(record)
+  }).catch(function(err) {
+    console.error('Failed to send the report to the server:', err);
+  });
+}
+
+function toggleType(key, color) {
+  const card = document.getElementById('card-' + key);
+  const checkbox = card.querySelector('input[type="checkbox"]');
+  const idx = selectedTypes.indexOf(key);
+
+  if (idx === -1) {
+    selectedTypes.push(key);
+    checkbox.checked = true;
+    card.classList.add('selected-' + color);
+  } else {
+    selectedTypes.splice(idx, 1);
+    checkbox.checked = false;
+    card.classList.remove('selected-' + color);
+  }
+
+  const prevField = document.getElementById('prev-report-field');
+  const onlySuggestion = selectedTypes.length > 0 && selectedTypes.every(k => k === 'suggestion');
+  if (selectedTypes.length > 0 && !onlySuggestion) {
+    prevField.classList.remove('hidden');
+  } else {
+    prevField.classList.add('hidden');
+    document.querySelectorAll('input[name="prevReport"]').forEach(r => r.checked = false);
+  }
+}
+
+function toggleContactFields(show) {
+  const fields = document.getElementById('contact-fields');
+  if (show) {
+    fields.classList.remove('hidden');
+  } else {
+    fields.classList.add('hidden');
+    document.getElementById('contact-phone').value = '';
+    document.getElementById('contact-email').value = '';
+  }
+}
+
+function handleFile(input) {
+  if (input.files && input.files[0]) {
+    uploadedFileName = input.files[0].name;
+    document.getElementById('upload-label').textContent = '✓ ' + uploadedFileName;
+  }
+}
+
+function resetForm() {
+  document.getElementById('emp-name').value = '';
+  document.getElementById('branch').value = '';
+  document.getElementById('details').value = '';
+  document.getElementById('has-image').checked = false;
+  document.getElementById('has-video').checked = false;
+  document.getElementById('fileInput').value = '';
+  document.getElementById('upload-label').textContent = T[currentLang].uploadLabel;
+  document.querySelectorAll('input[name="prevReport"]').forEach(r => r.checked = false);
+  document.getElementById('prev-report-field').classList.add('hidden');
+  document.querySelectorAll('input[name="wantContact"]').forEach(r => r.checked = false);
+  document.getElementById('contact-phone').value = '';
+  document.getElementById('contact-email').value = '';
+  document.getElementById('contact-fields').classList.add('hidden');
+  ['violation','complaint','operations','suggestion'].forEach(c => {
+    const card = document.getElementById('card-' + c);
+    card.className = 'type-card';
+    card.querySelector('input[type="checkbox"]').checked = false;
+  });
+  selectedTypes = [];
+  uploadedFileName = '';
+}
+
+function submitForm() {
+  const t = T[currentLang];
+  const details = document.getElementById('details').value.trim();
+  if (selectedTypes.length === 0) { alert(t.alertType); return; }
+  if (!details) { alert(t.alertDetails); return; }
+
+  const empName = document.getElementById('emp-name').value.trim() || t.dash;
+  const branch  = document.getElementById('branch').value.trim() || t.dash;
+  const hasImage = document.getElementById('has-image').checked ? t.yes : t.no;
+  const hasVideo = document.getElementById('has-video').checked ? t.yes : t.no;
+  const prevEl = document.querySelector('input[name="prevReport"]:checked');
+  const onlySuggestion = selectedTypes.every(k => k === 'suggestion');
+  const prevReport = prevEl ? (prevEl.value === 'yes' ? t.yes : t.no) : (onlySuggestion ? t.notApplicable : t.dash);
+
+  const wantContactEl = document.querySelector('input[name="wantContact"]:checked');
+  const wantContact = wantContactEl ? (wantContactEl.value === 'yes' ? t.yes : t.no) : t.dash;
+  const contactPhone = document.getElementById('contact-phone').value.trim() || t.dash;
+  const contactEmail = document.getElementById('contact-email').value.trim() || t.dash;
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString(t.locale) + ' ' + now.toLocaleTimeString(t.locale, {hour:'2-digit', minute:'2-digit'});
+
+  const typeText = selectedTypes.map(k => t.typeLabels[k]).join(currentLang === 'ar' ? '، ' : ', ');
+
+  const record = {};
+  record[t.fields.dateTime] = dateStr;
+  record[t.fields.empName] = empName;
+  record[t.fields.branch] = branch;
+  record[t.fields.type] = typeText;
+  record[t.fields.details] = details;
+  record[t.fields.hasImage] = hasImage;
+  record[t.fields.hasVideo] = hasVideo;
+  record[t.fields.file] = uploadedFileName || t.dash;
+  record[t.fields.prevReported] = prevReport;
+  record[t.fields.wantContact] = wantContact;
+  record[t.fields.phone] = contactPhone;
+  record[t.fields.email] = contactEmail;
+
+  submissions.push(record);
+  sendToBackend(record);
+
+  document.getElementById('rec-count').textContent = t.recordsUnit(submissions.length);
+
+  const msg = document.getElementById('success-msg');
+  msg.style.display = 'block';
+  msg.innerHTML = '<i class="ti ti-circle-check" style="font-size:20px; display:block; margin-bottom:6px;"></i>' + t.successMsg;
+
+  resetForm();
+}
+
+// Initialize in Arabic by default
+applyLang();
+</script>
+</body>
+</html>
